@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Services</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 60%);
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .container { max-width: 620px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    .top-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(245, 158, 11, 0.1);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 700; color: #ffffff; }
+    header p { margin: 0; color: #94a3b8; font-size: 0.92rem; }
+    .search-controls { display: flex; gap: 10px; margin-bottom: 16px; }
+    .area-select {
+      padding: 14px;
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 14px;
+      color: #fbbf24;
+      font-weight: 600;
+      font-size: 0.92rem;
+      outline: none;
+      cursor: pointer;
+      min-width: 145px;
+    }
+    .search-box {
+      flex: 1;
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    @media (max-width: 480px) {
+      .search-controls { flex-direction: column; }
+      .area-select { width: 100%; }
+    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: #e2e8f0;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d16;
+      border-color: #fbbf24;
+    }
+    .result-count { font-size: 0.85rem; color: #94a3b8; margin-bottom: 14px; padding-left: 4px; }
+    .card-wrapper {
+      padding: 1.5px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.6), rgba(255, 255, 255, 0.1) 45%, rgba(56, 189, 248, 0.45));
+      margin-bottom: 16px;
+    }
+    .card { background: linear-gradient(180deg, #131c2e 0%, #0f172a 100%); padding: 18px; border-radius: 16.5px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-transform: uppercase;
+    }
+    .verified { font-size: 0.75rem; color: #fbbf24; font-weight: 600; }
+    .card h3 { margin: 6px 0 10px; font-size: 1.18rem; color: #ffffff; }
+    .info { font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px; line-height: 1.65; }
+    .info strong { color: #cbd5e1; }
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 8px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .btn-call { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); color: white; border: 1px solid rgba(74, 222, 128, 0.45); }
+    .btn-map { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-tag">24/7 Local Concierge</div>
+      <h1>Local Services</h1>
+      <p>Select your area to view all Medical, Tiffin, Plumber & Electrician contacts</p>
+    </header>
+
+    <div class="search-controls">
+      <select id="areaSelect" class="area-select">
+        <option value="All">All Areas</option>
+        <option value="Kadi">Kadi</option>
+        <option value="Indrad">Indrad</option>
+        <option value="Chhatral">Chhatral</option>
+        <option value="Kalol">Kalol</option>
+      </select>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search shop name or address...">
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button type="button" class="filter-btn active" data-cat="All">All Services</button>
+      <button type="button" class="filter-btn" data-cat="Medical">Medical Shops</button>
+      <button type="button" class="filter-btn" data-cat="Tiffin">Tiffin Services</button>
+      <button type="button" class="filter-btn" data-cat="Plumber">Plumbers</button>
+      <button type="button" class="filter-btn" data-cat="Electrician">Electricians</button>
+    </div>
+
+    <div id="resultCount" class="result-count"></div>
+    <div id="serviceList"></div>
+  </div>
+
+  <script>
+    const services = [
+      { name: "Shreeji 24x7 Medical Store", category: "Medical", address: "33, Adshadeep Society, Kadi, Gujarat", hours: "Open 24 Hours • Fast Home Delivery", phone: "919876543210" },
+      { name: "Annapurna Homemade Tiffin", category: "Tiffin", address: "Station Road, Indrad, Gujarat", hours: "11:00 AM - 2:00 PM, 7:00 PM - 9:00 PM", phone: "919876543211" },
+      { name: "Rameshbhai Plumbing Works", category: "Plumber", address: "Gayatri Nagar Society, Indrad, Gujarat", hours: "8:00 AM - 9:00 PM • Emergency Visit", phone: "919876543212" },
+      { name: "Jay Ambe Electricals & Repair", category: "Electrician", address: "Highway Chowk, Kadi, Gujarat", hours: "9:00 AM - 8:00 PM", phone: "919876543213" },
+      { name: "CarePlus Chemist & Druggist", category: "Medical", address: "Hospital Cross Road, Kalol, Gujarat", hours: "8:00 AM - 11:00 PM • Free Delivery", phone: "919876543214" }
+    ];
+
+    let currentCategory = "All";
+
+    function renderServices() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const areaVal = document.getElementById("areaSelect").value.toLowerCase();
+      const list = document.getElementById("serviceList");
+      const countLabel = document.getElementById("resultCount");
+
+      const filtered = services.filter(function(s) {
+        const matchesCat = (currentCategory === "All") || (s.category === currentCategory);
+        const matchesArea = (areaVal === "all") || s.address.toLowerCase().includes(areaVal);
+        const matchesText = s.name.toLowerCase().includes(query) || s.address.toLowerCase().includes(query) || s.category.toLowerCase().includes(query);
+        return matchesCat && matchesArea && matchesText;
+      });
+
+      countLabel.textContent = "Showing " + filtered.length + " service(s)";
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:24px;">No matching services found.</p>';
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const s = filtered[i];
+        const mapUrl = "https" + "://" + "www." + "google." + "com/maps/dir/?api=1&destination=" + encodeURIComponent(s.address);
+        const waUrl = "https" + "://" + "wa." + "me/" + s.phone + "?text=" + encodeURIComponent("Hi, I found your contact on Local Services and need help.");
+
+        html += '<div class="card-wrapper"><div class="card">' +
+          '<div class="card-top"><span class="badge">' + s.category + '</span><span class="verified">✦ Verified</span></div>' +
+          '<h3>' + s.name + '</h3>' +
+          '<div class="info"><strong>Address:</strong> ' + s.address + '<br><strong>Hours:</strong> ' + s.hours + '</div>' +
+          '<div class="actions">' +
+            '<a href="tel:+' + s.phone + '" class="btn btn-call">Call</a>' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>' +
+            '<a href="' + mapUrl + '" target="_blank" rel="noopener" class="btn btn-map">Map</a>' +
+          '</div></div></div>';
+      }
+      list.innerHTML = html;
+    }
+
+    document.getElementById("areaSelect").addEventListener("change", renderServices);
+    document.getElementById("searchInput").addEventListener("input", renderServices);
+    document.getElementById("filterBar").addEventListener("click", function(e) {
+      if (e.target.classList.contains("filter-btn")) {
+        document.querySelectorAll(".filter-btn").forEach(function(btn) { btn.classList.remove("active"); });
+        e.target.classList.add("active");
+        currentCategory = e.target.getAttribute("data-cat");
+        renderServices();
+      }
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>
