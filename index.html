@@ -214,8 +214,25 @@
 
     renderServices();
   </script>
-  <div style="text-align:center; margin-top: 24px; padding-bottom: 16px;">
-  <img src="https://visitorbadge.io" alt="Visitors">
+<div style="text-align:center; margin-top: 28px; padding-bottom: 20px;">
+  <div style="display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:999px; background:rgba(15,23,42,0.9); border:1px solid rgba(245,158,11,0.45); color:#fbbf24; font-size:0.85rem; font-weight:600; box-shadow:0 4px 15px rgba(0,0,0,0.4);">
+    <span>👁️ Total Visitors:</span>
+    <span id="visitCount" style="color:#ffffff; font-weight:700;">...</span>
+  </div>
 </div>
+
+<script>
+  fetch("https" + "://" + "api." + "counterapi." + "dev/v1/rudra-local-services/visits/up")
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      document.getElementById("visitCount").textContent = data.count || "1";
+    })
+    .catch(function() {
+      let localVisits = Number(localStorage.getItem("siteVisits") || 0) + 1;
+      localStorage.setItem("siteVisits", localVisits);
+      document.getElementById("visitCount").textContent = localVisits;
+    });
+</script>
+
 </body>
 </html>
